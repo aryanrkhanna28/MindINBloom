@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mind in Bloom</title>
-<meta name="claude:search" content="Website for Mind in Bloom, a student mental health and self-care project at Rocky Hill High School. Visitors read the mission, learn tips about stress, sleep, movement and connection, try a guided breathing exercise, add positive affirmations to a virtual tree, see events and find crisis resources like 988. Soft sage green, dusty blue and white water-lily look, like a calm wellness landing page.">
+<meta name="claude:search" content="Website for Mind in Bloom, a student mental health and self-care project at Rocky Hill High School built around metacognition. Visitors read the mission, learn tips about stress, sleep, movement and connection, open the MindShifts self-care web app, try a guided breathing exercise, see community events with photos and find crisis resources like 988. Soft sage green, dusty blue and white water-lily look, like a calm wellness landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet">
@@ -98,6 +98,16 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
 .panel li span{color:var(--soft);font-size:16px}
 @media(max-width:760px){.panel{grid-template-columns:1fr}}
 
+/* mindshifts */
+.shift{background:var(--sage)}
+.shift .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.flow{display:grid;gap:12px;counter-reset:f}
+.flow div{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px 18px;border-radius:20px;background:var(--card);counter-increment:f;position:relative}
+.flow div::before{content:counter(f);grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--leafBg);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
+.flow b{font-weight:500;font-size:19px}
+.flow span{color:var(--soft);font-size:16px}
+@media(max-width:760px){.shift .wrap{grid-template-columns:1fr}}
+
 /* breathe */
 .breathe .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .bloomer{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center;display:grid;place-items:center}
@@ -117,26 +127,15 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
 .events{background:var(--sage)}
 .timeline{display:grid;gap:22px;margin-top:28px}
 .event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:var(--card);border-radius:28px;overflow:hidden}
-.event .art{background:var(--blue);min-height:280px;position:relative}
-.event .art svg{position:absolute;inset:0;width:100%;height:100%}
+.event .art{background:var(--blue);min-height:440px;position:relative}
+.event .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%}
 .event .body{padding:clamp(22px,4vw,40px)}
 .when{display:inline-block;font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--sage);color:var(--leaf);margin-bottom:12px}
 .where{color:var(--soft);font-size:16px;margin-top:-.4em}
 .next{border:2px dashed color-mix(in srgb,var(--leaf) 40%,transparent);border-radius:28px;padding:22px clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .next p{margin:0}
-@media(max-width:760px){.event{grid-template-columns:1fr}.event .art{min-height:220px}}
+@media(max-width:760px){.event{grid-template-columns:1fr}.event .art{min-height:340px}}
 
-/* tree */
-.tree .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
-.treeArt{max-width:440px;width:100%;justify-self:center}
-.treeArt svg{width:100%;height:auto;display:block}
-.orn{cursor:pointer;transition:r .2s}
-.orn:hover,.orn.sel{stroke:var(--ink);stroke-width:3}
-.shown{min-height:120px;padding:24px 28px;border-radius:24px;background:var(--sage);font-size:clamp(22px,2.4vw,28px);line-height:1.3;display:flex;align-items:center}
-form.add{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-form.add input{flex:1 1 240px;min-height:50px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 20px;font:16px Jost,system-ui,sans-serif}
-.note{font-size:14px;color:var(--soft);margin-top:10px}
-@media(max-width:760px){.tree .wrap{grid-template-columns:1fr}}
 
 /* resources */
 .res{background:var(--leafBg);color:#fff}
@@ -174,7 +173,7 @@ footer p{margin:0}
   <div class="wrap">
     <a class="brand" href="#top"><img src="logo.png" alt=""><span>MIND IN <b>Bloom</b></span></a>
     <div class="links">
-      <a href="#mission">Mission</a><a href="#learn">Learn</a><a href="#breathe">Breathe</a><a href="#events">Events</a><a href="#tree">Affirmations</a><a href="#resources">Get help</a>
+      <a href="#mission">Mission</a><a href="#mindshifts">MindShifts</a><a href="#learn">Learn</a><a href="#breathe">Breathe</a><a href="#events">Events</a><a href="#resources">Get help</a>
     </div>
   </div>
 </nav>
@@ -219,12 +218,31 @@ footer p{margin:0}
     <div>
       <h2>Our mission</h2>
       <p class="lead">Self-care is more connected to mental health than most people realize. Mind in Bloom exists to help you recognize why taking care of yourself matters, and to give you practical tools to grow a healthier mind, from handling stress to understanding sleep and the other everyday habits that shape how you feel.</p>
+      <p class="lead">Our theme this year is <b style="font-weight:500;color:var(--leaf)">metacognition</b>: thinking about your own thinking. When you learn to notice your thoughts and feelings, you can choose how to respond to them and take better care of your mind.</p>
       <div class="who">
         <h3>Who we are</h3>
         <p>We're students at Rocky Hill High School who are passionate about medicine, about understanding people and about helping others. We started Mind in Bloom as a place where anyone can learn about self-care and find support, online and out in our community.</p>
       </div>
     </div>
     <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<section class="shift band" id="mindshifts">
+  <div class="wrap">
+    <div>
+      <h2>MindShifts, our self-care app</h2>
+      <p class="lead">We built MindShifts, a web app inspired by metacognition, to help you put self-care into practice. Open it on your phone or computer, no download needed.</p>
+      <div class="cta"><a class="btn" href="https://mindshifts1.netlify.app">Open MindShifts</a></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">How metacognition works</h3>
+      <div class="flow">
+        <div><b>Notice</b><span>Pause and catch the thought or feeling as it happens.</span></div>
+        <div><b>Question</b><span>Ask where it comes from and whether it's helping you.</span></div>
+        <div><b>Shift</b><span>Choose a response that supports your mind and body.</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -264,61 +282,18 @@ footer p{margin:0}
     <p class="lead">We take mental health beyond the classroom, with hands-on events that bring people together.</p>
     <div class="timeline">
       <article class="event">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="300" fill="#aac9cb"/>
-            <rect y="230" width="400" height="70" fill="#97b8ba"/>
-            <g fill="#fff" opacity=".8"><circle cx="40" cy="40" r="3"/><circle cx="90" cy="90" r="2"/><circle cx="330" cy="50" r="3"/><circle cx="360" cy="130" r="2"/><circle cx="60" cy="170" r="2"/><circle cx="300" cy="190" r="3"/></g>
-            <rect x="188" y="232" width="24" height="30" fill="#7a5a3c"/>
-            <path d="M200 40 L270 130 H130 Z" fill="#3f7c45"/>
-            <path d="M200 90 L290 190 H110 Z" fill="#336d3b"/>
-            <path d="M200 140 L310 240 H90 Z" fill="#2a5f33"/>
-            <path d="M200 40 L270 130 H200 Z M200 90 L290 190 H200Z M200 140 L310 240 H200Z" fill="#000" opacity=".1"/>
-            <path d="M200 22 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#f2cf5b"/>
-            <g stroke="#fffdf3" stroke-width="1.2">
-              <path d="M170 120 v10"/><path d="M226 112 v10"/><path d="M150 180 v10"/><path d="M205 170 v10"/><path d="M256 178 v10"/><path d="M130 228 v8"/><path d="M182 222 v8"/><path d="M240 226 v8"/><path d="M280 230 v8"/>
-            </g>
-            <g>
-              <rect x="161" y="130" width="18" height="12" rx="2" fill="#fffdf3"/><rect x="217" y="122" width="18" height="12" rx="2" fill="#f7d9e4"/>
-              <rect x="141" y="190" width="18" height="12" rx="2" fill="#f2cf5b"/><rect x="196" y="180" width="18" height="12" rx="2" fill="#fffdf3"/>
-              <rect x="247" y="188" width="18" height="12" rx="2" fill="#d5e8b8"/><rect x="121" y="236" width="18" height="12" rx="2" fill="#f7d9e4"/>
-              <rect x="173" y="230" width="18" height="12" rx="2" fill="#fffdf3"/><rect x="231" y="234" width="18" height="12" rx="2" fill="#f2cf5b"/>
-              <rect x="271" y="238" width="18" height="12" rx="2" fill="#fffdf3"/>
-            </g>
-          </svg>
-        </div>
+        <div class="art"><img src="tree-event.jpg" alt="The Positivity Christmas Tree at Cora J. Belden Library, with colorful affirmation cards hanging on its branches beside a table of blank cards and markers"></div>
         <div class="body">
-          <span class="when">December 2026</span>
-          <h3>Affirmation tree</h3>
+          <span class="when">December 10–24</span>
+          <h3>Positivity Christmas Tree</h3>
           <p class="where">Cora J. Belden Library, Rocky Hill</p>
-          <p>For the holidays, we set up a Christmas tree at the library and invited visitors to write positive affirmations and hang them on its branches. By the end, the tree was covered in kind words for anyone who walked by. It was a small reminder that encouragement is something we can give each other.</p>
-          <a class="btn ghost" href="#tree">Add your own affirmation</a>
+          <p>To spread the magic of the holidays, we set up a Positivity Christmas Tree at the library. Visitors wrote positive messages and affirmations on colorful cards and hung them on its branches, filling the tree with kind words for everyone who walked by. It was a simple reminder that encouragement is something we can give each other.</p>
         </div>
       </article>
       <div class="next">
         <p><b>More events are on the way.</b> Follow us to hear about what's next and how to get involved.</p>
         <a class="btn" href="https://www.instagram.com/mindinbloom.mh/">See updates on Instagram</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="tree band" id="tree">
-  <div class="wrap">
-    <div class="treeArt">
-      <svg viewBox="0 0 300 340" id="treeSvg" role="img" aria-label="Affirmation tree. Each ornament holds an affirmation."></svg>
-    </div>
-    <div>
-      <h2>Hang a kind word</h2>
-      <p class="lead">Inspired by our library event. Tap an ornament to read an affirmation, or write one you'd like to hear today.</p>
-      <div class="shown" id="shown">I am allowed to take things one step at a time.</div>
-      <form class="add" id="addForm">
-        <label for="affIn" class="vh" style="position:absolute;left:-9999px">Your affirmation</label>
-        <input id="affIn" maxlength="90" placeholder="I am proud of how far I've come" autocomplete="off">
-        <button class="btn" type="submit">Hang it</button>
-        <button class="btn ghost" type="button" id="rand">Surprise me</button>
-      </form>
-      <p class="note">Affirmations you add are saved only in this browser.</p>
     </div>
   </div>
 </section>
@@ -413,37 +388,7 @@ function step(){
 }
 go.addEventListener('click',()=>{if(timer){stop();return}tick=0;go.textContent='Stop';step();timer=setInterval(step,1000)});
 
-/* affirmation tree */
-const base=["I am allowed to take things one step at a time.","My feelings are valid.","I am more than my grades.","It's okay to ask for help.","I am growing every day.","I deserve rest.","I am enough, just as I am.","Today, I will be kind to myself.","Hard days don't last forever.","I can do difficult things."];
-let mine=[];try{mine=JSON.parse(localStorage.getItem('mib-affirmations')||'[]')}catch(e){mine=[]}
-const slots=[[150,70],[128,108],[174,104],[108,150],[150,146],[194,148],[92,196],[134,192],[176,194],[214,200],[78,246],[118,244],[160,250],[200,246],[236,250],[100,282],[144,288],[190,286],[226,284]];
-const colors=["#f2cf5b","#f4b9cc","#fffdf3","#aac9cb","#e98a6b","#d5e8b8"];
-const svg=document.getElementById('treeSvg'),shown=document.getElementById('shown');
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sel=0;
-function draw(){
-  const all=base.concat(mine).slice(-slots.length);
-  svg.innerHTML=`<ellipse cx="150" cy="326" rx="110" ry="10" fill="var(--leaf)" opacity=".15"/>
-  <rect x="138" y="292" width="24" height="34" fill="#7a5a3c"/>
-  <path d="M150 34 L216 128 H84Z" fill="#3f7c45"/><path d="M150 84 L240 210 H60Z" fill="#336d3b"/><path d="M150 150 L268 304 H32Z" fill="#2a5f33"/>
-  <path d="M150 34 L216 128 H150Z M150 84 L240 210 H150Z M150 150 L268 304 H150Z" fill="#000" opacity=".1"/>
-  <path d="M150 12 l6 13 14 1 -11 9 4 14 -13 -8 -13 8 4 -14 -11 -9 14 -1z" fill="#f2cf5b"/>`+
-  all.map((a,i)=>{const [x,y]=slots[i];return `<circle class="orn${i===sel?' sel':''}" data-i="${i}" cx="${x}" cy="${y}" r="10" fill="${colors[i%colors.length]}" tabindex="0" role="button" aria-label="${esc(a)}"><title>${esc(a)}</title></circle><circle cx="${x-3}" cy="${y-3}" r="3" fill="#fff" opacity=".6" pointer-events="none"/>`}).join('');
-  svg._all=all;
-}
-function pick(i){sel=i;shown.textContent=svg._all[i];draw()}
-svg.addEventListener('click',e=>{const o=e.target.closest('.orn');if(o)pick(+o.dataset.i)});
-svg.addEventListener('keydown',e=>{const o=e.target.closest('.orn');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+o.dataset.i);svg.querySelector(`.orn[data-i="${o.dataset.i}"]`)?.focus()}});
-document.getElementById('rand').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*svg._all.length)}while(svg._all.length>1&&i===sel);pick(i)});
-const inp=document.getElementById('affIn');
-document.getElementById('addForm').addEventListener('submit',e=>{
-  e.preventDefault();const v=inp.value.trim();if(!v)return;
-  mine.push(v);mine=mine.slice(-9);try{localStorage.setItem('mib-affirmations',JSON.stringify(mine))}catch(err){}
-  inp.value='';draw();pick(svg._all.length-1);
-});
-draw();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
